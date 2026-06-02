@@ -1,50 +1,78 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Commercial Inventory System Constitution
+
+## Purpose
+
+Desarrollar un sistema de gestión comercial e inventario para una PyME que opera con ventas mayoristas y minoristas. El sistema centraliza productos, inventario, compras, ventas, precios, cotizaciones, métricas comerciales y rentabilidad, utilizando tecnologías open-source y manteniendo una arquitectura simple, escalable y mantenible.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Movimiento como fuente única de verdad
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Toda información de stock, inventario, rentabilidad y métricas derivará de movimientos registrados. El stock no podrá modificarse manualmente. Los movimientos serán la fuente oficial para existencias, compras, ventas mayoristas, ventas minoristas y ajustes de inventario. Los cambios de negocio requieren tickets de seguimiento.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Trazabilidad completa
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Todo movimiento conservará fecha y hora, usuario responsable, producto, cantidad, tipo de movimiento, costos, precios y cotizaciones utilizadas. La información histórica nunca se alterará por cambios futuros de precios o cotizaciones.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Arquitectura orientada a métricas
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+El sistema diseñará para responder preguntas de negocio sin procesamiento manual externo. Métricas obligatorias: ventas por período, ventas por producto, ventas por categoría, ventas por cliente, rentabilidad por producto, rentabilidad por categoría, comparación mayorista vs minorista, rotación de inventario, productos más vendidos y productos con bajo stock.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Soporte multimoneda
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+El sistema soportará operaciones en Pesos argentinos (ARS) y Dólares estadounidenses (USD). Las cotizaciones utilizadas en cada operación se almacenarán junto al movimiento para preservar la consistencia histórica.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Precios dinámicos
+
+El sistema permitirá definir precios base en USD y calcular precios en ARS usando cotizaciones configurables. Las fuentes de cotización estarán desacopladas de proveedores específicos para permitir futuras integraciones automáticas.
+
+### VI. Configuración centralizada
+
+Parámetros de negocio como porcentajes de comisión, impuestos, cotizaciones y reglas de precios se administrarán mediante configuración, nunca mediante código fuente.
+
+### VII. Open Source First
+
+Todas las tecnologías seleccionadas priorizarán software libre y open source. Stack preferido: PostgreSQL, Docker, Linux, Git, GitHub.
+
+### VIII. API First
+
+Toda lógica de negocio estará disponible mediante APIs internas bien definidas. Las interfaces de usuario no contendrán lógica crítica de negocio.
+
+### IX. Seguridad y auditoría
+
+Toda operación relevante quedará registrada. El sistema implementará autenticación, roles y permisos, auditoría de cambios e historial de operaciones.
+
+### X. Simplicidad antes que complejidad
+
+Las soluciones simples tendrán prioridad sobre arquitecturas complejas. No se implementarán tecnologías distribuidas, microservicios o componentes complejos sin necesidad demostrable.
+
+## Initial Scope
+
+Productos: CRUD de productos, categorías, códigos internos, código de barras (futuro), precios mayoristas, precios minoristas.
+
+Movimientos: Compra, venta mayorista, venta minorista, ajuste de inventario.
+
+Inventario: Stock calculado por movimientos, existencias por producto, historial de movimientos.
+
+Cotizaciones: Cotización precio, cotización impuesto, configuración manual inicial, integración automática futura.
+
+Reportes: Ventas, compras, inventario, rentabilidad.
+
+Dashboard: Indicadores clave de negocio, productos más vendidos, rentabilidad, stock crítico.
+
+## Future Scope
+
+Lectura de códigos mediante dispositivos móviles, escaneo por cámara, integración con APIs de cotización, facturación electrónica ARCA, integraciones con marketplaces, integraciones con e-commerce, aplicación móvil.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+La Constitución prevalece sobre todas las prácticas. Las enmiendas requieren documentación, aprobación y plan de migración.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-06-02 | **Last Amended**: 2026-06-02
+
+<!--
+SYNC IMPACT REPORT (2026-06-02)
+- Version change: 0.0.0 (template) → 1.0.0
+- Sections added: Initial Scope, Future Scope
+- Templates verified: plan-template.md ✓, spec-template.md ✓, tasks-template.md ✓
+-->
